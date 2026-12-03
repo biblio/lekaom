@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="lo">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="theme-color" content="#0D47A1">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/png" href="Icon/lekaom01.png">
+  <link rel="apple-touch-icon" href="Icon/lekaom01.png">
+  <title>LekAom · ເລກອອມ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Lao:wdth,wght@100,400;100,700;100,900&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ── Header ───────────────────────────────────────────────── -->
+<header class="app-header">
+  <div class="header-logo">
+    <div class="logo-icon">ເລ</div>
+    <div class="logo-text">
+      <strong>LekAom</strong>
+      <small id="header-sub">ເລກອອມ · ຫວຍລາວ</small>
+    </div>
+  </div>
+  <div class="header-right">
+    <div class="lang-toggle">
+      <button id="lang-lo" class="lang-btn active" onclick="App.setLang('lo')">ລາວ</button>
+      <button id="lang-th" class="lang-btn"        onclick="App.setLang('th')">ไทย</button>
+      <button id="lang-en" class="lang-btn"        onclick="App.setLang('en')">EN</button>
+    </div>
+    <div class="header-bottom-row">
+      <div class="header-date" id="header-date">—</div>
+      <button class="header-info-btn" onclick="App.showTC()" title="Terms & Conditions">ℹ️</button>
+    </div>
+  </div>
+</header>
+
+<!-- ── App Body ──────────────────────────────────────────────── -->
+<main class="app-body">
+  <div id="dashboard-tab" class="tab-panel active"></div>
+  <div id="buy-tab"       class="tab-panel"></div>
+  <div id="results-tab"   class="tab-panel"></div>
+  <div id="history-tab"   class="tab-panel"></div>
+  <div id="stats-tab"     class="tab-panel"></div>
+</main>
+
+<!-- ── Bottom Nav ────────────────────────────────────────────── -->
+<nav class="bottom-nav">
+  <button class="nav-btn active" id="nav-dashboard" data-tab="dashboard">
+    <span class="nav-icon">🏠</span>
+    <span data-t="nav_home">ໜ້າຫຼັກ</span>
+  </button>
+  <button class="nav-btn" id="nav-history" data-tab="history">
+    <span class="nav-icon">📋</span>
+    <span data-t="nav_history">ປະຫວັດ</span>
+  </button>
+  <button class="nav-btn buy-btn" id="nav-buy" data-tab="buy">
+    <span class="nav-icon">🎫</span>
+    <span data-t="nav_buy">ຊື້</span>
+  </button>
+  <button class="nav-btn" id="nav-results" data-tab="results">
+    <span class="nav-icon">🏆</span>
+    <span data-t="nav_results">ຜົນ</span>
+  </button>
+  <button class="nav-btn" id="nav-stats" data-tab="stats">
+    <span class="nav-icon">📊</span>
+    <span data-t="nav_stats">ສະຖິຕິ</span>
+  </button>
+</nav>
+
+<!-- ── Toast ─────────────────────────────────────────────────── -->
+<div class="toast" id="toast"></div>
+<div id="wallet-overlay" class="wallet-overlay"></div>
+<div id="win-overlay" class="win-overlay"></div>
+<div id="tc-overlay" class="tc-overlay"></div>
+<input type="file" id="ocr-file-input" accept="image/*" style="display:none"
+  onchange="App.handleOcrFile(this.files[0])">
+
+<!-- ── Scripts ───────────────────────────────────────────────── -->
+<script src="js/store.js"></script>
+<script src="js/lottery.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/app.js"></script>
+
+</body>
+</html>
